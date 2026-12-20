@@ -3,10 +3,38 @@ async function loadQuestions() { // loads all questions; prevents delay
     bookID = +new URLSearchParams(window.location.search).get('book');
 
     // load questions into database
-    allQuestions = allQuestions[bookID];
+    allQuestions = [...allQuestionsBackup[bookID]];
+
+    // find count of answered questions, both correct and incorrect
+    correctAnswers = JSON.parse(localStorage.getItem("correctAnswers"));
+    incorrectAnswers = JSON.parse(localStorage.getItem("incorrectAnswers"));
+    shrinkSet();
 
     shuffleQuestions();
     allQuestionsLoaded = true;
+}
+
+function shrinkSet() {
+    // If no correct or incorrect answers, return. Otherwise, move on
+    if(correctAnswers.length === 0 && incorrectAnswers.length === 0) return;
+
+    // Sift through the answers and remove ones from the list that match
+    for(var i=0;i<correctAnswers.length;i++) { // for looking at each correct answer
+        for(var j=0;j<allQuestions.length;j++) {// for looking at each level  
+            var questionIndex = 0; // index for each question
+            while(questionIndex < allQuestions[j].length) { // looking at each question in list
+                if(allQuestions[j][questionIndex].question === correctAnswers[i].question) { // If question answered correctly
+                    allQuestions[j][questionIndex].splice(j, 1); // remove question from list
+                    continue;
+                }
+                // Otherwise, move forward
+                questionIndex++;
+            }
+
+            // If the question set is empty, then remove it
+            if(allQuestions[j].length === 0) allQuestions.splice(j,1);
+        }
+    }
 }
 
 function updateQuestionsInBackground() {

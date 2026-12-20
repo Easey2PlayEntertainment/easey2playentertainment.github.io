@@ -3834,6 +3834,9 @@ var allQuestions = [ // main array
 
 var allQuestionsLoaded = false;
 
+// backup for questions, as the main one will be updated a lot
+var allQuestionsBackup = [...allQuestions];
+
 var questions = [];
 var questionNumber = -1;
 var questionBrought = false;
@@ -3849,6 +3852,8 @@ var referenceHolderQuestion = "";
 var incorrectAnswers = []; // used for collecting questions answered incorrectly
 
 var incorrectCount = 0;
+
+var correctAnswers = []; // used for collecting questions answered correctly
 
 var questionGraded = false;
 

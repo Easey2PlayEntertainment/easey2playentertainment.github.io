@@ -320,6 +320,12 @@ async function drawAll() {
         bonusLevelSource === undefined ? false : bonusLevelSource.stop();
         if(crossedOver) {
             printText(110, canvas.height / 2, 28, 'black', 'you made it across! congratulations!');
+            // If no more questions, time for a reset
+            if(allQuestions.length === 0 || allQuestions.length === 1 && allQuestions[0] === null) {
+                allQuestions = [...allQuestionsBackup[bookID]];
+                correctAnswers = [];
+                incorrectAnswers = [];
+            }
         } else if(gameOver) {
             printText(canvas.width / 2.54, canvas.height / 2, 28, 'black', 'game over!');
         }
@@ -381,8 +387,16 @@ async function drawAll() {
         israelites = makeCopy(israelitesReboot); // just to see if it makes hard copies or not
         egyptians = makeCopy(egyptiansReboot);
 
-        arcadeMode ? localStorage.setItem('incorrectAnswersDataStatistics', JSON.stringify(incorrectAnswersDataCollector)) : false; // just to update things as they go...
+        // store incorrect & correct answers into localStorage to build first level (mainly for book of Mark)
+        localStorage.setItem("incorrectAnswers", JSON.stringify(incorrectAnswers));
+        localStorage.setItem("correctAnswers", JSON.stringify(correctAnswers));
+
+        // Shrink question set
+        shrinkSet();
         
+
+        arcadeMode ? localStorage.setItem('incorrectAnswersDataStatistics', JSON.stringify(incorrectAnswersDataCollector)) : false; // just to update things as they go...
+
         egyptiansMove = false;
         egyptianStepCount = 0;
         egyptiansCurrentPosition = 0;

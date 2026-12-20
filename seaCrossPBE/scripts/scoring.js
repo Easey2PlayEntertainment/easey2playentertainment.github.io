@@ -41,6 +41,9 @@ function checkAnswersAndScore() {
                         incorrectAnswers.pop();
                     }
                     correctAnswerCount++;
+
+                    // Add to list of correct answers
+                    correctAnswers.push(questions[questionNumber].question);
             } else {
                 egyptiansMove = true;
                 incorrectAnswers.push(questions[questionNumber]); // will have to be done later
