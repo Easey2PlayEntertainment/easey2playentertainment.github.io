@@ -393,6 +393,15 @@ async function drawAll() {
 
         // Shrink question set
         shrinkSet();
+
+        // TEST THE NEW CODE NEXT TIME YOU SEE THIS
+        // IT WAS WRITTEN A FEW DAYS AGO, DESIGNED
+        // TO MANAGE QUESTIONS ANSWERED CORRECTLY 
+        // AND INCORRECTLY, ENSURING THAT PATHFINDERS 
+        // ARE NOT REPEATING ENTIRE ROUNDS ALL BECAUSE 
+        // OF A PESKY CRAB. INSEAD, THE PATHFINDER CAN 
+        // START AT UNANSWERED QUESTIONS OR QUESTIONS 
+        // THAT WERE ANSWERED INCORRECTLY TO BEGIN WITH
         
 
         arcadeMode ? localStorage.setItem('incorrectAnswersDataStatistics', JSON.stringify(incorrectAnswersDataCollector)) : false; // just to update things as they go...

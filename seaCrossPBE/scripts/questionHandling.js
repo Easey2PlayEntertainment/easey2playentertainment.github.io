@@ -5,6 +5,12 @@ async function loadQuestions() { // loads all questions; prevents delay
     // load questions into database
     allQuestions = [...allQuestionsBackup[bookID]];
 
+    // If no correctAnswers or incorrectAnswers field in localStorage, create it
+    if(localStorage.getItem("correctAnswers") === null || localStorage.getItem("incorrectAnswers") === null) {
+        localStorage.setItem("correctAnswers", JSON.stringify([]));
+        localStorage.setItem("incorrectAnswers", JSON.stringify([]));
+    }
+
     // find count of answered questions, both correct and incorrect
     correctAnswers = JSON.parse(localStorage.getItem("correctAnswers"));
     incorrectAnswers = JSON.parse(localStorage.getItem("incorrectAnswers"));
