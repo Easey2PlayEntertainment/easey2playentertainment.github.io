@@ -43,7 +43,7 @@ function checkAnswersAndScore() {
                     correctAnswerCount++;
 
                     // Add to list of correct answers
-                    correctAnswers.push(questions[questionNumber].question);
+                    correctAnswers.push(questions[questionNumber]);
             } else {
                 egyptiansMove = true;
                 incorrectAnswers.push(questions[questionNumber]); // will have to be done later
@@ -78,6 +78,8 @@ function checkAnswersAndScore() {
                 incorrectAnswers.pop();
             }
             correctAnswerCount++;
+            // Add to list of correct answers
+            correctAnswers.push(questions[questionNumber]);
         } else {
             egyptiansMove = true;
             incorrectAnswers.push(questions[questionNumber]);
@@ -105,6 +107,8 @@ function checkAnswersAndScore() {
                 incorrectAnswers.pop();
             }
             correctAnswerCount++;
+            // Add to list of correct answers
+            correctAnswers.push(questions[questionNumber]);
         } else {
             egyptiansMove = true;
             incorrectAnswers.push(questions[questionNumber]);
