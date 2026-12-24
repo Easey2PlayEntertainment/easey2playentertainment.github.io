@@ -2,8 +2,8 @@ async function loadQuestions() { // loads all questions; prevents delay
     // Grab book ID to load questions
     bookID = +new URLSearchParams(window.location.search).get('book');
 
-    // load questions into database
-    allQuestions = [...allQuestionsBackup[bookID]];
+    // load a fresh copy of each level into the database (copying only the outer array would share the levels with the backup)
+allQuestions = allQuestionsBackup[bookID].map(function(level) { return level === null ? null : [...level]; }); // keeps the null filler at index 0
 
     // If no correctAnswers or incorrectAnswers field in localStorage, create it
     if(localStorage.getItem("correctAnswers") === null || localStorage.getItem("incorrectAnswers") === null) {
