@@ -30,7 +30,7 @@ function shrinkSet() {
             var questionIndex = 0; // index for each question
             while(questionIndex < allQuestions[j].length) { // looking at each question in list
                 if(allQuestions[j][questionIndex].question === correctAnswers[i].question) { // If question answered correctly
-                    allQuestions[j].splice(j, 1); // remove question from list
+                    allQuestions[j].splice(questionIndex, 1); // remove question from list
                     continue;
                 }
                 // Otherwise, move forward
