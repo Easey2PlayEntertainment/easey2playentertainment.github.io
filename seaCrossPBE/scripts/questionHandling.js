@@ -25,7 +25,7 @@ function shrinkSet() {
     if(correctAnswers.length === 0 && incorrectAnswers.length === 0) return;
 
     // Remember which book is being covered now, since its questions will be removed below (undefined if no questions are left)
-    var bookId = allQuestions.length > 1 ? allQuestions[1][0].book_id : undefined;
+    var bookId = allQuestions.length > 1 ? +new URLSearchParams(window.location.search).get('book') : undefined;
 
     // Sift through the answers and remove ones from the list that match
     for(var i=0;i<correctAnswers.length;i++) { // for looking at each correct answer
