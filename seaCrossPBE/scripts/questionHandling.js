@@ -26,7 +26,7 @@ function shrinkSet() {
 
     // Sift through the answers and remove ones from the list that match
     for(var i=0;i<correctAnswers.length;i++) { // for looking at each correct answer
-        for(var j=0;j<allQuestions.length;j++) {// for looking at each level  
+        for(var j=1;j<allQuestions.length;j++) {// for looking at each level (starts at 1 due to null filler)  
             var questionIndex = 0; // index for each question
             while(questionIndex < allQuestions[j].length) { // looking at each question in list
                 if(allQuestions[j][questionIndex].question === correctAnswers[i].question) { // If question answered correctly
