@@ -24,6 +24,9 @@ function shrinkSet() {
     // If no correct or incorrect answers, return. Otherwise, move on
     if(correctAnswers.length === 0 && incorrectAnswers.length === 0) return;
 
+    // Remember which book is being covered now, since its questions will be removed below (undefined if no questions are left)
+    var bookId = allQuestions.length > 1 ? allQuestions[1][0].book_id : undefined;
+
     // Sift through the answers and remove ones from the list that match
     for(var i=0;i<correctAnswers.length;i++) { // for looking at each correct answer
         for(var j=1;j<allQuestions.length;j++) {// for looking at each level (starts at 1 due to null filler)  
@@ -40,15 +43,17 @@ function shrinkSet() {
             }
 
             // If the question set is empty, then remove it
-            if(allQuestions[j].length === 0) allQuestions.splice(j,1);
+            if(allQuestions[j].length === 0) allQuestions.splice(j--,1);
         }
     }
 
     // If no questions are remaining in list, then reload the questions
     if(allQuestions.length === 1) {
-        // Clear correct and incorrect answers
-        correctAnswers = [];
-        incorrectAnswers = [];
+        // Clear only the correct answers from the book that was just covered (keeps every other book's answers; clears all if the book is unknown)
+        correctAnswers = correctAnswers.filter(function(answer) { return bookId !== undefined && answer.book_id !== bookId; });
+
+        // Clear only the incorrect answers from the book that was just covered (same rule as above)
+        incorrectAnswers = incorrectAnswers.filter(function(answer) { return bookId !== undefined && answer.book_id !== bookId; });
 
         // reset localStorage
         localStorage.setItem("correctAnswers", JSON.stringify(correctAnswers));
