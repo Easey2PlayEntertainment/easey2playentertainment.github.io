@@ -30,9 +30,9 @@ function shrinkSet() {
             var questionIndex = 0; // index for each question
             while(questionIndex < allQuestions[j].length) { // looking at each question in list
                 if(allQuestions[j][questionIndex].question === correctAnswers[i].question && allQuestions[j][questionIndex].potential_answers === correctAnswers[i].potential_answers) { // If question answered correctly and it is the question currently in question
-                    console.warn("Removing", allQuestions[j][questionIndex].question, "from allQuestions[" + j + "][" + questionIndex + "]\nlength:", allQuestions[j].length);
+                    //console.warn("Removing", allQuestions[j][questionIndex].question, "from allQuestions[" + j + "][" + questionIndex + "]\nlength:", allQuestions[j].length);
                     allQuestions[j].splice(questionIndex, 1); // remove question from list
-                    console.warn("Success\nlength:", allQuestions[j].length);
+                    //console.warn("Success\nlength:", allQuestions[j].length);
                     continue;
                 }
                 // Otherwise, move forward
