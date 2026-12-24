@@ -213,6 +213,7 @@ var newLevelStarted = false;
 
 var allQuestions = [ // main array
     [ // array for Mark
+        null,
         [ // Mark - level 1
             // SDABC on Mark
             {
@@ -2182,6 +2183,7 @@ var allQuestions = [ // main array
         ] // end of Mark - level 28
     ], // end of array for Mark
     [ // array for 1 Peter
+        null,
         [ // 1 Peter - level 1
             // SDABC on 1 Peter
             {
@@ -2646,6 +2648,7 @@ var allQuestions = [ // main array
         ] // end of 1 Peter - level 7
     ], // end of array for 1 Peter
     [ // array for 2 Peter
+        null,
         [ // 2 Peter - level 1
             // SDABC on 2 Peter
             {
@@ -2980,6 +2983,7 @@ var allQuestions = [ // main array
         ] // end of 2 Peter - level 5
     ], // end of array for 2 Peter
     [ // array for 1 John
+        null,
         [ // 1 John - level 1
             // SDABC on 1 John
             {
@@ -3530,6 +3534,7 @@ var allQuestions = [ // main array
         ] // end of 1 John - level 8
     ], // end of array for 1 John
     [ // array for 2 John
+        null,
         [ // 2 John - level 1
             // SDABC on 2 John
             {
@@ -3669,6 +3674,7 @@ var allQuestions = [ // main array
         ] // end of 2 John - level 2
     ], // end of array for 2 John
     [ // array for 3 John
+        null,
         [ // 3 John - level 1
             // SDABC on 3 John
             {
