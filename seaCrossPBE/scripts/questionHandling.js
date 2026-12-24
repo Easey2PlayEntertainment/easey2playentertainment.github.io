@@ -29,8 +29,10 @@ function shrinkSet() {
         for(var j=1;j<allQuestions.length;j++) {// for looking at each level (starts at 1 due to null filler)  
             var questionIndex = 0; // index for each question
             while(questionIndex < allQuestions[j].length) { // looking at each question in list
-                if(allQuestions[j][questionIndex].question === correctAnswers[i].question) { // If question answered correctly
+                if(allQuestions[j][questionIndex].question === correctAnswers[i].question && allQuestions[j][questionIndex].potential_answers === correctAnswers[i].potential_answers) { // If question answered correctly and it is the question currently in question
+                    console.warn("Removing", allQuestions[j][questionIndex].question, "from allQuestions[" + j + "][" + questionIndex + "]")
                     allQuestions[j].splice(questionIndex, 1); // remove question from list
+                    console.warn("Success");
                     continue;
                 }
                 // Otherwise, move forward
