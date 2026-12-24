@@ -3,7 +3,7 @@ async function loadQuestions() { // loads all questions; prevents delay
     bookID = +new URLSearchParams(window.location.search).get('book');
 
     // load a fresh copy of each level into the database (copying only the outer array would share the levels with the backup)
-allQuestions = allQuestionsBackup[bookID].map(function(level) { return level === null ? null : [...level]; }); // keeps the null filler at index 0
+    allQuestions = allQuestionsBackup[bookID].map(function(level) { return level === null ? null : [...level]; }); // keeps the null filler at index 0
 
     // If no correctAnswers or incorrectAnswers field in localStorage, create it
     if(localStorage.getItem("correctAnswers") === null || localStorage.getItem("incorrectAnswers") === null) {
@@ -23,9 +23,6 @@ allQuestions = allQuestionsBackup[bookID].map(function(level) { return level ===
 function shrinkSet() {
     // If no correct or incorrect answers, return. Otherwise, move on
     if(correctAnswers.length === 0 && incorrectAnswers.length === 0) return;
-
-    // Remember which book is being covered now, since its questions will be removed below (undefined if no questions are left)
-    var bookId = allQuestions.length > 1 ? +new URLSearchParams(window.location.search).get('book') : undefined;
 
     // Sift through the answers and remove ones from the list that match
     for(var i=0;i<correctAnswers.length;i++) { // for looking at each correct answer
@@ -50,10 +47,10 @@ function shrinkSet() {
     // If no questions are remaining in list, then reload the questions
     if(allQuestions.length === 1) {
         // Clear only the correct answers from the book that was just covered (keeps every other book's answers; clears all if the book is unknown)
-        correctAnswers = correctAnswers.filter(function(answer) { return bookId !== undefined && answer.book_id !== bookId; });
+        correctAnswers = correctAnswers.filter(function(answer) { return bookID !== undefined && answer.book_id !== bookID; });
 
         // Clear only the incorrect answers from the book that was just covered (same rule as above)
-        incorrectAnswers = incorrectAnswers.filter(function(answer) { return bookId !== undefined && answer.book_id !== bookId; });
+        incorrectAnswers = incorrectAnswers.filter(function(answer) { return bookID !== undefined && answer.book_id !== bookID; });
 
         // reset localStorage
         localStorage.setItem("correctAnswers", JSON.stringify(correctAnswers));
