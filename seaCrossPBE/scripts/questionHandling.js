@@ -43,6 +43,20 @@ function shrinkSet() {
             if(allQuestions[j].length === 0) allQuestions.splice(j,1);
         }
     }
+
+    // If no questions are remaining in list, then reload the questions
+    if(allQuestions.length === 1) {
+        // Clear correct and incorrect answers
+        correctAnswers = [];
+        incorrectAnswers = [];
+
+        // reset localStorage
+        localStorage.setItem("correctAnswers", JSON.stringify(correctAnswers));
+        localStorage.setItem("incorrectAnswers", JSON.stringify(incorrectAnswers));
+
+        // reload questions
+        loadQuestions();
+    }
 }
 
 function updateQuestionsInBackground() {
