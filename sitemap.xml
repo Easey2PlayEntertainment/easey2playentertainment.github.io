@@ -48,4 +48,9 @@ xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitem
 <loc>https://easey2playentertainment.com/seaCross2.html</loc>
 <lastmod>2026-12-24</lastmod>
 </url>
+<!--https://easey2playentertainment.com/seaCrossPBE-->
+<url>
+<loc>https://easey2playentertainment.com/seaCrossPBE</loc>
+<lastmod>2026-12-24</lastmod>
+</url>
 </urlset>
