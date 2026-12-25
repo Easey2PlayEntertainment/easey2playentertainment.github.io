@@ -4343,6 +4343,12 @@ var allQuestionsLoaded = false;
 // backup for questions, as the main one will be updated a lot
 var allQuestionsBackup = [...allQuestions];
 
+// book and chapter chosen in the form on index.html (both are set in loadQuestions)
+var bookID;
+var chapterID = "all"; // "all" = whole book, 0 = SDABC introduction, 1 and up = that chapter
+
+var QUESTIONS_PER_LEVEL = 10; // used for building levels when only one chapter is chosen
+
 var questions = [];
 var questionNumber = -1;
 var questionBrought = false;

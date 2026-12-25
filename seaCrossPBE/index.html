@@ -53,8 +53,9 @@
             </section>
             <section>
                 <h2>Form to fill out</h2>
-                <label for="book">Choose the book that you are studying for, and press CREATE GAME to continue.</label>
+                <p>Choose the book and chapter that you are studying for, and press CREATE GAME to continue.</p>
                 <form method="GET" action="game.html">
+                    <label for="book">Book:</label>
                     <select id="book" name="book">
                         <option value="0">Mark</option>
                         <option value="1">1 Peter</option>
@@ -64,13 +65,49 @@
                         <option value="5">3 John</option>
                     </select>
 
+                    <!--chapter selection: "all" = whole book, "0" = SDABC introduction, 1 and up = that chapter (chapters are added by the script below)-->
+                    <label for="chapter">Chapter:</label>
+                    <select id="chapter" name="chapter">
+                        <option value="all">All chapters</option>
+                        <option value="0">Introduction (SDABC)</option>
+                    </select>
+
                     <input type="submit" value="CREATE GAME">
                 </form>
             </section>
         </main>
 
         <footer>
-            
+
         </footer>
+
+        <!--fills in the chapter list for whichever book is selected-->
+        <script>
+            // number of chapters in each book; the position matches the book's value in the form (0 = Mark, 1 = 1 Peter, etc.)
+            // if a book is added to the form, add its number of chapters here as well
+            var chaptersPerBook = [16, 5, 3, 5, 1, 1];
+
+            var bookSelect = document.getElementById('book');
+            var chapterSelect = document.getElementById('chapter');
+
+            function updateChapterList() {
+                var previousChapter = chapterSelect.value;
+
+                // remove the last book's chapters, but keep the first two options (all chapters and introduction)
+                chapterSelect.length = 2;
+
+                for(var i=1;i<=chaptersPerBook[bookSelect.value];i++) {
+                    chapterSelect.add(new Option('Chapter ' + i, i));
+                }
+
+                // keep the same choice if the new book has it; otherwise, go back to all chapters
+                chapterSelect.value = previousChapter;
+                if(chapterSelect.selectedIndex === -1) chapterSelect.value = 'all';
+            }
+
+            bookSelect.addEventListener('change', updateChapterList);
+            window.addEventListener('pageshow', updateChapterList); // also runs when the player comes back using the back button
+            updateChapterList();
+        </script>
     </body>
 </html>

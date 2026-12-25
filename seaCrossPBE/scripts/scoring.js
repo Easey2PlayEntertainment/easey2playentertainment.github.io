@@ -11,6 +11,10 @@ function checkAnswersAndScore() {
 
     var lastQuestionNumber = questionNumber;
 
+    // The question that was just answered. Bonus shell questions come from incorrectAnswers instead of the
+    // current level, so this makes sure that progress is saved for the right question
+    var answeredQuestion = bonusShellCaught ? incorrectAnswers[questionNumber] : questions[questionNumber];
+
     if(crabOutputIncrement) {
         crabOutput += 2;
         crabOutputIncrement = false;
@@ -43,10 +47,10 @@ function checkAnswersAndScore() {
                     correctAnswerCount++;
 
                     // Add to list of correct answers
-                    correctAnswers.push(questions[questionNumber]);
+                    correctAnswers.push(answeredQuestion);
             } else {
                 egyptiansMove = true;
-                incorrectAnswers.push(questions[questionNumber]); // will have to be done later
+                if(!bonusShellCaught) incorrectAnswers.push(answeredQuestion); // bonus shell questions are already in this list // will have to be done later
                 incorrectCount++;
                 answerCorrect = false;
                 numberOfQuestionsBeforeRelease = NUMBER_OF_QUESTIONS_BEFORE_RELEASE;
@@ -79,10 +83,10 @@ function checkAnswersAndScore() {
             }
             correctAnswerCount++;
             // Add to list of correct answers
-            correctAnswers.push(questions[questionNumber]);
+            correctAnswers.push(answeredQuestion);
         } else {
             egyptiansMove = true;
-            incorrectAnswers.push(questions[questionNumber]);
+            if(!bonusShellCaught) incorrectAnswers.push(answeredQuestion); // bonus shell questions are already in this list
             incorrectCount++;
             answerCorrect = false;
             numberOfQuestionsBeforeRelease = NUMBER_OF_QUESTIONS_BEFORE_RELEASE;
@@ -108,10 +112,10 @@ function checkAnswersAndScore() {
             }
             correctAnswerCount++;
             // Add to list of correct answers
-            correctAnswers.push(questions[questionNumber]);
+            correctAnswers.push(answeredQuestion);
         } else {
             egyptiansMove = true;
-            incorrectAnswers.push(questions[questionNumber]);
+            if(!bonusShellCaught) incorrectAnswers.push(answeredQuestion); // bonus shell questions are already in this list
             incorrectCount++;
             answerCorrect = false;
             numberOfQuestionsBeforeRelease = NUMBER_OF_QUESTIONS_BEFORE_RELEASE;

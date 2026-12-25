@@ -322,9 +322,10 @@ async function drawAll() {
             printText(110, canvas.height / 2, 28, 'black', 'you made it across! congratulations!');
             // If no more questions, time for a reset
             if(allQuestions.length === 0 || allQuestions.length === 1 && allQuestions[0] === null) {
-                allQuestions = [...allQuestionsBackup[bookID]];
-                correctAnswers = [];
-                incorrectAnswers = [];
+                // Only reset the book and chapter being played, so progress in the others is kept
+                allQuestions = buildQuestionLevels();
+                correctAnswers = correctAnswers.filter(function(answer) { return !isInSelection(answer); });
+                incorrectAnswers = []; // only has the chosen book and chapter to begin with
             }
         } else if(gameOver) {
             printText(canvas.width / 2.54, canvas.height / 2, 28, 'black', 'game over!');
@@ -388,8 +389,8 @@ async function drawAll() {
         egyptians = makeCopy(egyptiansReboot);
 
         // store incorrect & correct answers into localStorage to build first level (mainly for book of Mark)
-        localStorage.setItem("incorrectAnswers", JSON.stringify(incorrectAnswers));
-        localStorage.setItem("correctAnswers", JSON.stringify(correctAnswers));
+        // (saveProgress also keeps the incorrect answers from other books and chapters)
+        saveProgress();
 
         // Shrink question set
         shrinkSet();

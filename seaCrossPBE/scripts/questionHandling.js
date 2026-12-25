@@ -2,8 +2,11 @@ async function loadQuestions() { // loads all questions; prevents delay
     // Grab book ID to load questions
     bookID = +new URLSearchParams(window.location.search).get('book');
 
-    // load a fresh copy of each level into the database (copying only the outer array would share the levels with the backup)
-    allQuestions = allQuestionsBackup[bookID].map(function(level) { return level === null ? null : [...level]; }); // keeps the null filler at index 0
+    // Grab chapter ID to narrow the questions down to one chapter (whole book if there is none)
+    chapterID = readChapterID(new URLSearchParams(window.location.search).get('chapter'));
+
+    // load a fresh copy of the levels for the chosen book and chapter
+    allQuestions = buildQuestionLevels();
 
     // If no correctAnswers or incorrectAnswers field in localStorage, create it
     if(localStorage.getItem("correctAnswers") === null || localStorage.getItem("incorrectAnswers") === null) {
@@ -14,10 +17,80 @@ async function loadQuestions() { // loads all questions; prevents delay
     // find count of answered questions, both correct and incorrect
     correctAnswers = JSON.parse(localStorage.getItem("correctAnswers"));
     incorrectAnswers = JSON.parse(localStorage.getItem("incorrectAnswers"));
+
+    // Drop any empty entries that older versions of the bonus shell may have saved
+    correctAnswers = correctAnswers.filter(function(answer) { return answer !== null; });
+
+    // Only bring back incorrect answers from the chosen book and chapter, as these are asked again in the
+    // bonus level (the others stay safe in localStorage; see saveProgress)
+    incorrectAnswers = incorrectAnswers.filter(isInSelection);
+
     shrinkSet();
 
     shuffleQuestions();
     allQuestionsLoaded = true;
+}
+
+// Finds which chapter a question is from by using the reference in its text (e.g. "In Mark 3:14, ..." is chapter 3).
+// Questions without a reference are the SDABC introduction questions, which count as chapter 0.
+// NOTE: new questions must include their reference in the text, or else they will be treated as introduction questions
+function getQuestionChapter(questionObject) {
+    var reference = questionObject.question.match(/(\d+):\d+/);
+    return reference === null ? 0 : +reference[1];
+}
+
+// Turns the chapter from the URL into a chapterID. Goes with the whole book if the chapter is missing
+// (e.g. older links that only have a book) or if the book does not have that chapter
+function readChapterID(chapterValue) {
+    if(chapterValue === null || !/^\d+$/.test(chapterValue)) return "all";
+
+    var chapterFound = allQuestionsBackup[bookID].flat().some(function(item) { // flat() puts every level into one list
+        return item !== null && getQuestionChapter(item) === +chapterValue;
+    });
+
+    return chapterFound ? +chapterValue : "all";
+}
+
+// Builds a fresh set of levels for the chosen book and chapter, without changing the backup
+function buildQuestionLevels() {
+    // whole book: copy each level (copying only the outer array would share the levels with the backup)
+    if(chapterID === "all") {
+        return allQuestionsBackup[bookID].map(function(level) { return level === null ? null : [...level]; }); // keeps the null filler at index 0
+    }
+
+    // one chapter: gather its questions, and then split them into new levels
+    var chapterQuestions = allQuestionsBackup[bookID].flat().filter(function(item) {
+        return item !== null && getQuestionChapter(item) === chapterID;
+    });
+
+    var levels = [null]; // null filler at index 0, just like the main array
+    for(var i=0;i<chapterQuestions.length;i+=QUESTIONS_PER_LEVEL) {
+        levels.push(chapterQuestions.slice(i, i + QUESTIONS_PER_LEVEL));
+    }
+
+    return levels;
+}
+
+// Checks if a saved answer belongs to the book and chapter being played
+function isInSelection(savedAnswer) {
+    if(savedAnswer === null) return false;
+    if(chapterID !== "all" && getQuestionChapter(savedAnswer) !== chapterID) return false;
+
+    // compares the question itself (same way as shrinkSet), so progress saved without a book_id works too
+    return allQuestionsBackup[bookID].flat().some(function(item) {
+        return item !== null && item.question === savedAnswer.question && item.potential_answers === savedAnswer.potential_answers;
+    });
+}
+
+// Saves correctAnswers and incorrectAnswers into localStorage
+function saveProgress() {
+    // incorrectAnswers only has the chosen book and chapter, so keep what was already saved for the others
+    var otherIncorrectAnswers = JSON.parse(localStorage.getItem("incorrectAnswers")).filter(function(answer) {
+        return answer !== null && !isInSelection(answer);
+    });
+
+    localStorage.setItem("incorrectAnswers", JSON.stringify(otherIncorrectAnswers.concat(incorrectAnswers)));
+    localStorage.setItem("correctAnswers", JSON.stringify(correctAnswers)); // always has every book and chapter
 }
 
 function shrinkSet() {
@@ -46,15 +119,14 @@ function shrinkSet() {
 
     // If no questions are remaining in list, then reload the questions
     if(allQuestions.length === 1) {
-        // Clear only the correct answers from the book that was just covered (keeps every other book's answers; clears all if the book is unknown)
-        correctAnswers = correctAnswers.filter(function(answer) { return bookID !== undefined && answer.book_id !== bookID; });
+        // Clear only the correct answers from the book and chapter just covered (keeps every other book's and chapter's answers)
+        correctAnswers = correctAnswers.filter(function(answer) { return !isInSelection(answer); });
 
-        // Clear only the incorrect answers from the book that was just covered (same rule as above)
-        incorrectAnswers = incorrectAnswers.filter(function(answer) { return bookID !== undefined && answer.book_id !== bookID; });
+        // Clear only the incorrect answers from the book and chapter just covered (same rule as above)
+        incorrectAnswers = incorrectAnswers.filter(function(answer) { return !isInSelection(answer); });
 
         // reset localStorage
-        localStorage.setItem("correctAnswers", JSON.stringify(correctAnswers));
-        localStorage.setItem("incorrectAnswers", JSON.stringify(incorrectAnswers));
+        saveProgress();
 
         // reload questions
         loadQuestions();
